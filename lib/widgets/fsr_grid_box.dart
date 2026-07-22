@@ -1,0 +1,149 @@
+import 'package:flutter/material.dart';
+
+import 'fsr_gauge.dart';
+
+
+class FsrGridBox extends StatelessWidget {
+
+
+  final double fsr1;
+  final double fsr2;
+  final double fsr3;
+  final double fsr4;
+  final double fsr5;
+  final double fsr6;
+
+
+  const FsrGridBox({
+
+    super.key,
+
+    required this.fsr1,
+    required this.fsr2,
+    required this.fsr3,
+    required this.fsr4,
+    required this.fsr5,
+    required this.fsr6,
+
+  });
+
+
+
+  @override
+  Widget build(BuildContext context){
+
+
+    return Card(
+
+      elevation:4,
+
+      shape: RoundedRectangleBorder(
+
+        borderRadius:
+        BorderRadius.circular(20),
+
+      ),
+
+
+      child:Padding(
+
+        padding:
+        const EdgeInsets.all(8),
+
+
+        child:Column(
+
+          children:[
+
+
+            const Text(
+
+              "FSR Sensor",
+
+              style:TextStyle(
+
+                fontSize:20,
+
+                fontWeight:
+                FontWeight.bold,
+
+              ),
+
+            ),
+
+
+            const SizedBox(height:5),
+
+
+            GridView.count(
+
+              shrinkWrap:true,
+
+              physics:
+              const NeverScrollableScrollPhysics(),
+
+
+              crossAxisCount:3,
+
+
+              mainAxisSpacing:4,
+
+              crossAxisSpacing:4,
+
+              childAspectRatio: 1.8,
+
+              children:[
+
+
+                FsrGauge(
+                  name:"FSR1",
+                  value:fsr1,
+                ),
+
+
+                FsrGauge(
+                  name:"FSR2",
+                  value:fsr2,
+                ),
+
+
+                FsrGauge(
+                  name:"FSR3",
+                  value:fsr3,
+                ),
+
+
+                FsrGauge(
+                  name:"FSR4",
+                  value:fsr4,
+                ),
+
+
+                FsrGauge(
+                  name:"FSR5",
+                  value:fsr5,
+                ),
+
+
+                FsrGauge(
+                  name:"FSR6",
+                  value:fsr6,
+                ),
+
+
+              ],
+
+
+            ),
+
+          ],
+
+        ),
+
+      ),
+
+    );
+
+  }
+
+}
