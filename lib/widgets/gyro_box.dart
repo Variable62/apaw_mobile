@@ -1,149 +1,92 @@
 import 'package:flutter/material.dart';
 
-
 class GyroBox extends StatelessWidget {
-
   final int gyX;
   final int gyY;
 
-
   const GyroBox({
-
     super.key,
-
     required this.gyX,
     required this.gyY,
-
   });
 
-
-
   @override
-  Widget build(BuildContext context){
-
+  Widget build(BuildContext context) {
     return Row(
-
-      children:[
-
-
+      children: [
         Expanded(
-
           child: gyroCard(
-
-            "Gyro X",
-
-            "$gyX°",
-
+            title: "Gyro X",
+            value: "$gyX°",
+            icon: Icons.swap_vert,
+            color: Colors.blue,
           ),
-
         ),
 
-
-        const SizedBox(width:8),
-
-
+        const SizedBox(width: 8),
 
         Expanded(
-
           child: gyroCard(
-
-            "Gyro Y",
-
-            "$gyY°",
-
+            title: "Gyro Y",
+            value: "$gyY°",
+            icon: Icons.swap_horiz,
+            color: Colors.deepPurple,
           ),
-
         ),
-
-
       ],
-
     );
-
   }
 
-
-
-  Widget gyroCard(
-      String title,
-      String value,
-  ){
-
+  Widget gyroCard({
+    required String title,
+    required String value,
+    required IconData icon,
+    required Color color,
+  }) {
     return Card(
-
-      elevation:4,
-
-      shape:RoundedRectangleBorder(
-
-        borderRadius:
-        BorderRadius.circular(20),
-
+      elevation: 4,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
       ),
 
-
-
-      child:Padding(
-
-        padding:
-        const EdgeInsets.all(16),
-
-
-        child:Column(
-
-          mainAxisAlignment:
-          MainAxisAlignment.center,
-
-
-          children:[
-
-
-            Text(
-
-              title,
-
-              style:
-              const TextStyle(
-
-                fontSize:16,
-
-                fontWeight:
-                FontWeight.bold,
-
-              ),
-
-            ),
-
-
-
-            const SizedBox(height:8),
-
-
-
-            Text(
-
-              value,
-
-              style:
-              const TextStyle(
-
-                fontSize:26,
-
-                fontWeight:
-                FontWeight.bold,
-
-              ),
-
-            ),
-
-
-          ],
-
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          vertical: 18,
+          horizontal: 16,
         ),
 
+        child: Column(
+          children: [
+
+            Icon(
+              icon,
+              color: color,
+              size: 34,
+            ),
+
+            const SizedBox(height: 8),
+
+            Text(
+              title,
+              style: const TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+
+            const SizedBox(height: 6),
+
+            Text(
+              value,
+              style: TextStyle(
+                fontSize: 32,
+                fontWeight: FontWeight.bold,
+                color: color,
+              ),
+            ),
+          ],
+        ),
       ),
-
     );
-
   }
-
 }

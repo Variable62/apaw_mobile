@@ -13,11 +13,31 @@ class DashboardScreen extends StatelessWidget {
 
     return Scaffold(
 
-      appBar: AppBar(
-        title: const Text(
-          "APAW Wheelchair",
+appBar: AppBar(
+  backgroundColor: Colors.blue.shade700,
+  foregroundColor: Colors.white,
+  elevation: 3,
+  centerTitle: true,
+
+  title: const Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+
+      Icon(Icons.monitor_heart),
+
+      SizedBox(width: 8),
+
+      Text(
+        "APAW Dashboard",
+        style: TextStyle(
+          fontWeight: FontWeight.bold,
+          letterSpacing: 0.8,
         ),
       ),
+
+    ],
+  ),
+),
 
 
       body: SingleChildScrollView(
@@ -30,7 +50,7 @@ class DashboardScreen extends StatelessWidget {
           CrossAxisAlignment.stretch,
           children:[
             StateBox(
-              state:"DANGER",
+              state:"NORMAL",
             ),
 
             const SizedBox(height:6),

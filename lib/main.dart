@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'theme/app_theme.dart';
-import 'screens/dashboard_screen.dart';
+import 'screens/home_screen.dart';
 
 
 void main() {
@@ -23,7 +23,7 @@ class APAWApp extends StatelessWidget {
 
       theme: AppTheme.lightTheme,
 
-      home: const DashboardScreen(),
+      home: const HomeScreen(),
 
     );
   }

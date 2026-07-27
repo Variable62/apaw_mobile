@@ -39,8 +39,8 @@ class FsrGauge extends StatelessWidget {
         Text(
           name,
           style: const TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 14,
+            fontSize:15,
+            fontWeight: FontWeight.w600,
           ),
         ),
 
@@ -56,14 +56,14 @@ class FsrGauge extends StatelessWidget {
 
             SizedBox(
 
-              width:55,
-              height:55,
+              width:72,
+              height:72,
 
               child: CircularProgressIndicator(
 
                 value: value / 200,
 
-                strokeWidth:8,
+                strokeWidth:10,
 
                 backgroundColor:
                 Colors.grey.shade300,
@@ -79,7 +79,7 @@ class FsrGauge extends StatelessWidget {
               value.toInt().toString(),
 
               style: const TextStyle(
-                fontSize:18,
+                fontSize:22,
                 fontWeight:FontWeight.bold,
               ),
 
@@ -96,7 +96,8 @@ class FsrGauge extends StatelessWidget {
         const Text(
           "mmHg",
           style: TextStyle(
-            fontSize:12,
+            fontSize:13,
+            color: Colors.grey,
           ),
         ),
 

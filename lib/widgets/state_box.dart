@@ -52,7 +52,7 @@ class StateBox extends StatelessWidget {
       child: Padding(
 
         padding:
-        const EdgeInsets.all(16),
+        const EdgeInsets.all(12),
 
 
         child: Column(
@@ -72,7 +72,7 @@ class StateBox extends StatelessWidget {
 
               Icons.monitor_heart,
 
-              size:45,
+              size:38,
 
               color:getColor(),
 

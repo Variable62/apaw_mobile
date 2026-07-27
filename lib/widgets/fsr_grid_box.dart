@@ -47,9 +47,10 @@ class FsrGridBox extends StatelessWidget {
 
       child:Padding(
 
-        padding:
-        const EdgeInsets.all(8),
-
+        padding: const EdgeInsets.symmetric(
+        horizontal: 16,
+        vertical: 16,
+        ),
 
         child:Column(
 
@@ -72,7 +73,7 @@ class FsrGridBox extends StatelessWidget {
             ),
 
 
-            const SizedBox(height:5),
+            const SizedBox(height:16),
 
 
             GridView.count(
@@ -86,11 +87,11 @@ class FsrGridBox extends StatelessWidget {
               crossAxisCount:3,
 
 
-              mainAxisSpacing:4,
+              mainAxisSpacing:18,
 
-              crossAxisSpacing:4,
+              crossAxisSpacing:18,
 
-              childAspectRatio: 1.8,
+              childAspectRatio: 1.6,
 
               children:[
 
