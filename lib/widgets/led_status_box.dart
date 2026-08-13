@@ -13,21 +13,31 @@ class LedStatusBox extends StatelessWidget {
     return Card(
       elevation: 4,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(22),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(18),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              "LED State",
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
+            const Row(
+              children: [
+                Icon(
+                  Icons.lightbulb_outline,
+                  color: Colors.blue,
+                ),
+                SizedBox(width: 8),
+                Text(
+                  "LED State",
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: 22),
 
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -64,17 +74,17 @@ class LedStatusBox extends StatelessWidget {
       children: [
         AnimatedContainer(
           duration: const Duration(milliseconds: 300),
-          width: active ? 42 : 34,
-          height: active ? 42 : 34,
+          width: active ? 48 : 40,
+          height: active ? 48 : 40,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: active ? color : Colors.grey.shade300,
             boxShadow: active
                 ? [
                     BoxShadow(
-                      color: color.withOpacity(0.6),
-                      blurRadius: 12,
-                      spreadRadius: 2,
+                      color: color.withOpacity(0.45),
+                      blurRadius: 16,
+                      spreadRadius: 3,
                     ),
                   ]
                 : [],
@@ -86,9 +96,9 @@ class LedStatusBox extends StatelessWidget {
         Text(
           name,
           style: TextStyle(
-            fontSize: 14,
+            fontSize: 13,
             fontWeight: FontWeight.bold,
-            color: active ? color : Colors.black54,
+            color: active ? color : Colors.black45,
           ),
         ),
       ],

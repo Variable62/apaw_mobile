@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 
-
 class FsrGauge extends StatelessWidget {
-
   final String name;
   final double value;
-
 
   const FsrGauge({
     super.key,
@@ -13,98 +10,106 @@ class FsrGauge extends StatelessWidget {
     required this.value,
   });
 
-
-  Color getColor(){
-
-    if(value < 80){
+  Color getColor() {
+    if (value < 80) {
       return Colors.green;
-    }
-    else if(value < 150){
+    } else if (value < 150) {
       return Colors.orange;
-    }
-    else{
+    } else {
       return Colors.red;
     }
-
   }
 
+  String getStatus() {
+    if (value < 80) {
+      return "NORMAL";
+    } else if (value < 150) {
+      return "HIGH";
+    } else {
+      return "DANGER";
+    }
+  }
 
   @override
-  Widget build(BuildContext context){
+  Widget build(BuildContext context) {
+    final color = getColor();
+
+    final progress =
+        (value / 200).clamp(0.0, 1.0);
 
     return Column(
-
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
-
         Text(
           name,
           style: const TextStyle(
-            fontSize:15,
+            fontSize: 15,
             fontWeight: FontWeight.w600,
           ),
         ),
 
-
-        const SizedBox(height:8),
-
+        const SizedBox(height: 7),
 
         Stack(
-
           alignment: Alignment.center,
-
           children: [
-
             SizedBox(
-
-              width:72,
-              height:72,
-
+              width: 82,
+              height: 82,
               child: CircularProgressIndicator(
-
-                value: value / 200,
-
-                strokeWidth:10,
-
+                value: progress,
+                strokeWidth: 9,
+                strokeCap: StrokeCap.round,
                 backgroundColor:
-                Colors.grey.shade300,
-
-                color:getColor(),
-
+                    Colors.grey.shade200,
+                color: color,
               ),
-
             ),
 
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  value.toInt().toString(),
+                  style: const TextStyle(
+                    fontSize: 23,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
 
-            Text(
-              value.toInt().toString(),
-
-              style: const TextStyle(
-                fontSize:22,
-                fontWeight:FontWeight.bold,
-              ),
-
+                const Text(
+                  "mmHg",
+                  style: TextStyle(
+                    fontSize: 10,
+                    color: Colors.black54,
+                  ),
+                ),
+              ],
             ),
-
           ],
-
         ),
 
+        const SizedBox(height: 7),
 
-        const SizedBox(height:5),
-
-
-        const Text(
-          "mmHg",
-          style: TextStyle(
-            fontSize:13,
-            color: Colors.grey,
+        Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: 8,
+            vertical: 3,
+          ),
+          decoration: BoxDecoration(
+            color: color.withOpacity(0.10),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Text(
+            getStatus(),
+            style: TextStyle(
+              fontSize: 10,
+              fontWeight: FontWeight.bold,
+              color: color,
+            ),
           ),
         ),
-
       ],
-
     );
-
   }
-
 }
