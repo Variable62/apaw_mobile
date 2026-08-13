@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "573986753498",
+    "firebase_url": "https://apaw-wheelchair-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "apaw-wheelchair",
+    "storage_bucket": "apaw-wheelchair.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:573986753498:android:436638f1f911c9ab6e0ee3",
+        "android_client_info": {
+          "package_name": "com.example.apaw_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDNYrwLrfmZS1CV77Gv3wUt512sArtvYe0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
