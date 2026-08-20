@@ -165,9 +165,7 @@ class NotificationService {
     );
   }
 
-  // ============================================================
   // WARNING Notification
-  // ============================================================
 
   static Future<void> showWarning() async {
     await _showCustomNotification(
@@ -179,9 +177,7 @@ class NotificationService {
     );
   }
 
-  // ============================================================
   // DANGER Notification
-  // ============================================================
 
   static Future<void> showDanger() async {
     await _showCustomNotification(
@@ -193,9 +189,7 @@ class NotificationService {
     );
   }
 
-  // ============================================================
   // Custom Local Notification
-  // ============================================================
 
   static Future<void> _showCustomNotification({
     required int id,
@@ -227,9 +221,7 @@ class NotificationService {
     );
   }
 
-  // ============================================================
   // Subscribe To Wheelchair Alerts
-  // ============================================================
 
   static Future<void> subscribeToAlerts() async {
     await _messaging.subscribeToTopic(
@@ -241,9 +233,7 @@ class NotificationService {
     );
   }
 
-  // ============================================================
   // Get Current FCM Token
-  // ============================================================
 
   static Future<String?> getToken() async {
     return await _messaging.getToken();

@@ -59,7 +59,6 @@ class DefaultFirebaseOptions {
     databaseURL: 'https://apaw-wheelchair-default-rtdb.asia-southeast1.firebasedatabase.app',
     storageBucket: 'apaw-wheelchair.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDUL7iccwZRDTXufwEO92eknEWfn3Z1QWI',
     appId: '1:573986753498:ios:fc58a11ea332c7376e0ee3',
@@ -69,7 +68,6 @@ class DefaultFirebaseOptions {
     storageBucket: 'apaw-wheelchair.firebasestorage.app',
     iosBundleId: 'com.example.apawMobile',
   );
-
   static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'AIzaSyDUL7iccwZRDTXufwEO92eknEWfn3Z1QWI',
     appId: '1:573986753498:ios:fc58a11ea332c7376e0ee3',
